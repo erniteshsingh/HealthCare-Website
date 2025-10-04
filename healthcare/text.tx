@@ -1,0 +1,87 @@
+lists = [
+        "NiteshSingh",
+        "PritiJha",
+        "KhushiSingh",
+        "RandhirRay",
+        "MithleshRay",
+        "SanjanaPatel",
+    ]
+
+    doctor_id = request.POST.get("doctor")
+    doctorName = Doctors.objects.get(id=doctor_id)
+
+    if lists[0] == doctorName:
+    print(lists[0])
+    print(doctorName)
+    Nitesh_Singh.objects.create(
+        name=name,
+        email=email,
+        phone=phone,
+        doctorname=doctorName,
+        date=date,
+        time=time,
+        message=message,
+    )
+
+elif lists[1] == doctorName:
+    print(lists[1])
+    print(doctorName)
+    Priti_jha.objects.create(
+        name=name,
+        email=email,
+        phone=phone,
+        doctorName=doctorName,
+        date=date,
+        time=time,
+        message=message,
+    )
+elif lists[2] == doctorName:
+    print(lists[2])
+    print(doctorName)
+    Khushi_Singh.objects.create(
+        name=name,
+        email=email,
+        phone=phone,
+        doctorName=doctorName,
+        date=date,
+        time=time,
+        message=message,
+    )
+elif lists[3] == doctorName:
+    print(lists[3])
+    print(doctorName)
+    Randhir_Sinha.objects.create(
+        name=name,
+        email=email,
+        phone=phone,
+        doctorName=doctorName,
+        date=date,
+        time=time,
+        message=message,
+    )
+
+elif lists[4] == doctorName:
+    print("Hello I am Mithlesh Ray")
+    print(lists[4])
+    print(doctorName)
+    Mithlesh_Ray.objects.create(
+        name=name,
+        email=email,
+        phone=phone,
+        doctorName=doctorName,
+        date=date,
+        time=time,
+        message=message,
+    )
+else:
+    print(lists[5])
+    print(doctorName)
+    Sanjana_Patel.objects.create(
+        name=name,
+        email=email,
+        phone=phone,
+        doctorName=doctorName,
+        date=date,
+        time=time,
+        message=message,
+    )

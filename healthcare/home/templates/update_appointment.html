@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %} Update Appointment | Healthcare System {% endblock %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <!-- Card Header -->
+                <div class="card-header text-white text-center py-3"
+                    style="background-color: var(--bs-primary); border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+                    <h4 class="mb-0">Update Appointment</h4>
+                </div>
+
+                <div class="card-body p-5">
+                    <form method="POST" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Patient Name -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Patient
+                                Name</label>
+                            <input type="text" name="name"
+                                class="form-control rounded-3 border-primary"
+                                value="{{ appointment.name }}" required>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Phone</label>
+                            <input type="text" name="phone"
+                                class="form-control rounded-3 border-primary"
+                                value="{{ appointment.phone }}" required>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Appointment
+                                Date</label>
+                            <input type="date" name="date"
+                                class="form-control rounded-3 border-primary"
+                                value="{{ appointment.date|date:'Y-m-d' }}"
+                                required>
+                        </div>
+
+                        <!-- Time -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Time</label>
+                            <input type="time" name="time"
+                                class="form-control rounded-3 border-primary"
+                                value="{{ appointment.time|time:'H:i' }}"
+                                required>
+                        </div>
+
+                        <!-- Doctor -->
+                        <select name="doctor" class="form-select rounded-3 border-primary" required>
+                            <option value="">Select Doctor</option>
+                            {% for doctor in doctors %}
+                            <option value="{{ doctor.doctorName }}"
+                                {% if appointment.doctorName|lower == doctor.doctorName|lower %}selected{% endif %}>
+                                {{ doctor.doctorName }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        
+
+                        <div class="text-center m-4">
+                            <button type="submit"
+                                class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">
+                                Save Changes
+                            </button>
+                            <a href="{% url 'profile' %}"
+                                class="btn btn-outline-secondary px-4 py-2 rounded-pill ms-2">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

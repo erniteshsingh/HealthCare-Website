@@ -1,0 +1,194 @@
+{% extends 'base.html' %} {% block title %}Book Appointment | Healthcare
+System{% endblock %} {% block content %}
+
+<section class="position-relative text-white py-5 bg-primary">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold">Book Your Appointment</h1>
+    <p class="lead mt-3">
+      Connect with our <strong>expert doctors</strong> and receive personalized
+      care tailored to your health needs.
+    </p>
+    <div class="mt-4">
+      <a
+        href="#appointment"
+        class="btn btn-light btn-lg fw-bold shadow px-4 rounded-pill"
+      >
+        Schedule Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="appointment" class="container py-5">
+  <div class="row g-5 align-items-stretch">
+    <div class="col-lg-5">
+      <div class="card border-0 shadow rounded-4 h-400">
+        <div class="card-body p-5 d-flex flex-column justify-content-center">
+          <h4 class="fw-bold text-primary text-center mb-4">Why Choose Us?</h4>
+          <ul class="list-unstyled text-muted fs-6">
+            <li class="mb-3">
+              <i class="bi bi-person-check text-primary me-2"></i> Trusted &
+              Experienced Doctors
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-calendar-check text-primary me-2"></i> Easy Online
+              Appointment
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-wallet2 text-primary me-2"></i> Affordable
+              Healthcare Packages
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-headset text-primary me-2"></i> 24/7 Patient
+              Support
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-hospital text-primary me-2"></i> Modern &
+              Comfortable Facilities
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointment Form -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow rounded-4 h-100">
+        <div class="card-body p-5">
+          <h2 class="fw-bold text-primary mb-3">Schedule Your Visit</h2>
+          <p class="text-muted mb-4">
+            Fill in your details and confirm your appointment in just a few
+            steps.
+          </p>
+
+          {% if messages %}
+          <div class="mb-3">
+            {% for message in messages %}
+            <div
+              class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} alert-dismissible fade show"
+              role="alert"
+            >
+              {{ message }}
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+              ></button>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <form method="POST" class="row g-4 needs-validation">
+            {% csrf_token %}
+            <div class="col-12">
+              <label class="form-label fw-semibold">Full Name</label>
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                name="name"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Email</label>
+              <input
+                type="email"
+                class="form-control form-control-lg"
+                name="email"
+                placeholder="example@email.com"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Phone</label>
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                name="phone"
+                placeholder="+91 9876543210"
+                required
+              />
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Select Doctor</label>
+              <select class="form-select form-select-lg" name="doctor" required>
+                <option value disabled selected>Choose doctor</option>
+                {% for doctor in doctors %}
+                <option value="{{doctor.id}}">
+                  {{ doctor.doctorName }} - {{ doctor.designation }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Appointment Date</label>
+              <input
+                type="date"
+                class="form-control form-control-lg"
+                name="date"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Preferred Time</label>
+              <input
+                type="time"
+                class="form-control form-control-lg"
+                name="time"
+                required
+              />
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Message (Optional)</label>
+              <textarea
+                class="form-control form-control-lg"
+                name="message"
+                rows="3"
+                placeholder="Write your concerns..."
+              ></textarea>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg fw-bold shadow px-5 rounded-pill me-3"
+              >
+                Confirm Appointment
+              </button>
+              <a
+                href="/"
+                class="btn btn-outline-secondary btn-lg fw-bold shadow px-5 rounded-pill"
+                >Home</a
+              >
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 text-center text-white bg-primary">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Need Help Choosing a Doctor?</h2>
+    <p class="lead mb-4">
+      Our dedicated support team is here to guide you to the right specialist
+      for your health concerns.
+    </p>
+    <a
+      href="/contact"
+      class="btn btn-light btn-lg fw-bold shadow px-5 rounded-pill"
+      >Contact Us</a
+    >
+  </div>
+</section>
+
+{% endblock %}
